@@ -50,7 +50,7 @@
 
       var displayName = function(font) {
         if (settings['hide_fallbacks'])
-          return font.substr(0, font.indexOf(','));
+          return font.split(',')[0];
         else
           return font;
       }
@@ -143,7 +143,7 @@
       return this.css('font-family');
     },
     select : function(font) {
-      this.find('span').html(font.substr(0, font.indexOf(',')).replace(/["']{1}/gi,""));
+      this.find('span').html(font.split(',')[0].replace(/["']{1}/gi,""));
       this.css('font-family', font);
       selected = font;
     }
